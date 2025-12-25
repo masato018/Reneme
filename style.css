@@ -1,0 +1,169 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --accent-color: #FF2E00; /* Swiss Red-ish */
+    --gray-light: #f0f0f0;
+    --gray-dark: #333333;
+    --grid-column: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    --gap: 20px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden; /* Prevent scrolling for a fixed app feel */
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: var(--gap);
+    padding: 40px;
+    height: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Header */
+.header {
+    grid-column: 1 / 5;
+    align-self: start;
+}
+
+.title {
+    font-size: 8rem;
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-top: 4px solid var(--text-color);
+    padding-top: 10px;
+    display: inline-block;
+}
+
+/* Main Content */
+.main-content {
+    grid-column: 6 / 13;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.upload-area {
+    border: 4px solid var(--text-color);
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background-color: var(--bg-color);
+}
+
+.upload-area:hover, .upload-area.dragover {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-message {
+    text-align: center;
+    pointer-events: none;
+}
+
+.icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.upload-message p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Status Area */
+.status-area {
+    margin-top: 20px;
+    min-height: 24px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Controls */
+.controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    opacity: 1;
+}
+
+.btn:disabled {
+    background-color: var(--gray-light);
+    color: var(--gray-dark);
+    cursor: not-allowed;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.footer {
+    grid-column: 1 / 13;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--gray-light);
+    padding-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .title { font-size: 6rem; }
+    .header { grid-column: 1 / 13; margin-bottom: 40px; }
+    .main-content { grid-column: 1 / 13; }
+}
